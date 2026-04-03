@@ -20,8 +20,9 @@ public class Portfolio {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
-    private String discription;
-    private String detailDiscription;
+    private String description;
+
+    private String content;
 
     @Enumerated(EnumType.STRING)
     private ProjectType projectType;    // 프로젝트 유형
