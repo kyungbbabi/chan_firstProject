@@ -49,7 +49,7 @@ public class PortfolioController {
 
     // 생성
     @PostMapping
-    public ResponseEntity<PortfolioResponseDto> createPortfolio(@RequestParam PortfolioRequestDto requestDto) {
+    public ResponseEntity<PortfolioResponseDto> createPortfolio(@RequestBody PortfolioRequestDto requestDto) {
 
         System.out.println("create api");
         PortfolioResponseDto res = portfolioService.createPortfolio(requestDto);

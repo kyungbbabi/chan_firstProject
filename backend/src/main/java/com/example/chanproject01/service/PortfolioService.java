@@ -29,9 +29,9 @@ public class PortfolioService {
 
     // 목록 조회
     @Transactional(readOnly = true)
-    public PortfolioPageResponseDto getPortfoios(int page, int size) {
+    public PortfolioPageResponseDto getPortfolios(int page, int size) {
 
-        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "data"));
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "id"));
         Page<Portfolio> portfolioPage = portfolioRepository.findAll(pageable);
         List<PortfolioResponseDto> portfolios = portfolioPage.getContent().stream()
                 .map(this::convertToResponseDto)
