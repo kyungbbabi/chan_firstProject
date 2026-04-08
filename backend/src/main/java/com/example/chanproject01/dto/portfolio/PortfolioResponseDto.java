@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Getter
 @NoArgsConstructor
@@ -21,6 +22,7 @@ public class PortfolioResponseDto {
     private String thumbnail;
     private String imageUrls;
     private String author;
+    private List<String> contentImages;
     private LocalDateTime createdAt;
     private LocalDateTime updateAt;
     private Integer viewCount;

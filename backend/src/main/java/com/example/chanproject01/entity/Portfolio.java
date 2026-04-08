@@ -37,6 +37,10 @@ public class Portfolio {
 
     private String author;
 
+    // 본문 이미지
+    @Column(columnDefinition = "TEXT")
+    private String contentImages;
+
     private Integer viewCount;
     private Integer likeCount;
     private boolean isFeatured;

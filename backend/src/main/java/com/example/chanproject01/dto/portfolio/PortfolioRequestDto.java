@@ -6,6 +6,8 @@ import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Getter
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,5 +21,6 @@ public class PortfolioRequestDto {
     private String thumbnail;
     private String imageUrls;
     private String author;
+    private List<String> contentImageUrls;
 
 }
