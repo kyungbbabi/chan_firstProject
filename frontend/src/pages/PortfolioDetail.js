@@ -1,88 +1,167 @@
-import React from "react";
-import { Box, Grid, ImageList, ImageListItem, ImageListItemBar, Typography } from "@mui/material";
+import React, {useEffect, useState} from "react";
+import { Box, Button, Card, CardMedia, Chip, CircularProgress, Divider, Grid, Typography } from "@mui/material";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import {portfolioApi} from "../api/user/portfolio";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import LaunchIcon from "@mui/icons-material/GitHub";
+import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
+import FavoriteIcon from "@mui/icons-material/Favorite";
+import CommentIcon from "@mui/icons-material/Comment";
 
 export default function PortfolioDetail() {
 
-  const itemData = [
-    {
-      img: 'https://images.unsplash.com/photo-1533827432537-70133748f5c8',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1516802273409-68526ee1bdd6',
-      title: 'Basketball',
-      author: '@tjdragotta',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1518756131217-31eb79b20e8f',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1597645587822-e99fa5d45d25',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1567306301408-9b74779a11af',
-      title: 'Tomato basil',
-      author: '@shelleypauls',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1471357674240-e1a485acb3e1',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1589118949245-7d38baf380d6',
-    },
-  ];
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const portfolioId = searchParams.get("id");
 
-  const itemData2 = [
-    {
-      img: 'https://images.unsplash.com/photo-1551963831-b3b1ca40c98e',
-      title: 'Breakfast',
-      date: '2023.07.22',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d',
-      title: 'Burger',
-      date: '2023.07.22',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1522770179533-24471fcdba45',
-      title: 'Camera',
-      date: '2023.07.22',
-    },
-    {
-      img: 'https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c',
-      title: 'Coffee',
-      date: '2023.07.22',
-    },
-  ];
+  const [portfolio, setPortfolio] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  return(
-    <Box sx={{padding: "3em"}}>
-      <Grid sx={{display: "flex", flexDirection: "column", justifyContent: "center"}}>
-        <ImageList cols={1}>
-          {itemData.map((item) => (
-            <ImageListItem key={item.img} sx={{display: "flex", alignItems: "center"}}>
-              <img src={`${item.img}`} style={{width: "50%", height: "50%"}} />
-              <ImageListItemBar title={item.title} subtitle={<span>{item.author}</span>} position="below" />
-            </ImageListItem>
-          ))}
-        </ImageList>
-        <Typography variant="h5" sx={{alignSelf: "center", mt: 2}}>
-          View more projects
+  useEffect(() => {
+    const fetchPortfolioDetails = async () => {
+
+      if (!portfolioId) {
+        setError("포트폴리오 id가 없습니다.");
+        setLoading(false);
+        return;
+      }
+
+      try {
+        setLoading(true);
+        const response = await portfolioApi.getPortfolio(portfolioId);
+        console.log(response.data);
+        setPortfolio(response.data);
+      } catch (e) {
+        console.log(e);
+        setError("포트폴리오를 불러오는데 실패했습니다.");
+      } finally {
+        setLoading(false);
+      }
+
+    };
+    fetchPortfolioDetails();
+  }, [portfolioId]);
+
+  // // 프로젝트 타입별 색상
+  // const getProjectTypeColor = (type) => {
+  //   const colors = {
+  //
+  //   };
+  //   return colors[type] || 'default';
+  // };
+
+  if (loading) {
+    return (
+      <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '80vh' }}>
+        <CircularProgress />
+      </Box>
+    );
+  }
+
+  if (error || !portfolio) {
+    return (
+      <Box sx={{ padding: "3em", textAlign: 'center' }}>
+        <Typography variant="h5" color="error" gutterBottom>
+          {error || '포트폴리오를 찾을 수 없습니다.'}
         </Typography>
-        <Grid sx={{display: "flex", alignItems: "center", justifyContent: "center"}}>
-          <ImageList cols={4} sx={{width: "50%", height: "50%"}}>
-            {itemData2.map((item) => (
-              <ImageListItem key={item.img}>
-                <img src={`${item.img}`} />
-                <ImageListItemBar title={item.title} subtitle={item.date} />
-              </ImageListItem>
-            ))}
-          </ImageList>
-        </Grid>
-      </Grid>
+        <Button variant="contained" onClick={() => navigate('/portfolio')} sx={{ mt: 2 }}>
+          목록으로 돌아가기
+        </Button>
+      </Box>
+    );
+  }
+
+  return (
+
+    <Box sx={{ marginTop:"5em", marginLeft:"3em", marginRight:"3em" }}>
+      {/*헤더*/}
+      <Box sx={{ display: "flex", alignItems: "center", gap: 2, mb: 2}}>
+        <Typography variant="h3" component="h1">{portfolio.title}</Typography>
+        {/*<Chip label={portfolio.projectType} color={getProjectTypeColor(portfolio.projectType)} size="medium" /> */}
+      </Box>
+
+      <Typography variant="h6" color="text.secondary" paragraph>{portfolio.description}</Typography>
+
+      {/* 메타 정보 */}
+      <Box sx={{ display: 'flex', gap: 3, flexWrap: 'wrap', mb: 2 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <CalendarTodayIcon fontSize="small" color="action" />
+          <Typography variant="body2" color="text.secondary">
+            {new Date(portfolio.date).toLocaleDateString('ko-KR')}
+          </Typography>
+        </Box>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <FavoriteIcon fontSize="small" color="action" />
+          <Typography variant="body2" color="text.secondary">
+            {portfolio.likes || 0} Likes
+          </Typography>
+        </Box>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+          <CommentIcon fontSize="small" color="action" />
+          <Typography variant="body2" color="text.secondary">
+            {portfolio.comments || 0} Comments
+          </Typography>
+        </Box>
+      </Box>
+
+      {/* 링크 버튼들 */}
+      <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
+        {portfolio.projectUrl && (<Button variant="outlined" startIcon={<LaunchIcon />} href={portfolio.projectUrl} target="_blank" rel="noopener noreferrer">프로젝트 보기</Button>)}
+        {portfolio.githubUrl && (<Button variant="outlined" startIcon={<GitHubIcon />} href={portfolio.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</Button>)}
+      </Box>
+
+      <Divider sx={{ mb: 4 }} />
+
+      {/* 썸네일 이미지 */}
+      {portfolio.thumbnailUrl && (<Card sx={{ mb: 4 }}><CardMedia component="img" image={portfolio.thumbnailUrl} alt={portfolio.title} sx={{ maxHeight: 500, objectFit: 'cover' }}/></Card>)}
+
+      {/* 기술 스택 */}
+      {portfolio.techStack && (
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h5" gutterBottom> 🛠️ Tech Stack </Typography>
+            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
+              {portfolio.techStack.split(',').map((tech, index) => ( <Chip key={index} label={tech.trim()} variant="outlined" /> ))}
+            </Box>
+        </Box>
+      )}
+
+      <Divider sx={{ mb: 4 }} />
+
+      {/* 프로젝트 상세 설명 */}
+      <Box sx={{ mb: 4 }}>
+        <Typography variant="h5" gutterBottom> Project Details </Typography>
+        <Typography variant="body1" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.8, color: 'text.primary' }} > {portfolio.content || '상세 설명이 없습니다.'} </Typography>
+      </Box>
+
+      {/* 본문 이미지 */}
+      {portfolio.contentImages && portfolio.contentImages.length > 0 && (
+        <Box sx={{ mb: 4 }}>
+          <Typography variant="h5" gutterBottom> Project Images </Typography>
+            <Grid container spacing={2}>
+              {portfolio.contentImages.map((imageUrl, index) => (
+                <Grid item xs={12} sm={6} md={4} key={index}>
+                  <Card>
+                    <CardMedia component="img" image={imageUrl} alt={`${portfolio.title} image ${index + 1}`} sx={{ height: 250, objectFit: 'cover' }} />
+                  </Card>
+                </Grid>
+              ))}
+            </Grid>
+        </Box>
+      )}
+
+      <Divider sx={{ my: 4 }} />
+
+      {/* 하단 버튼 */}
+      <Box sx={{ display: 'flex', justifyContent: 'center' }}>
+        <Button variant="contained" size="large" onClick={() => navigate('/portfolio')} >
+
+        </Button>
+      </Box>
     </Box>
-  );
+
+  )
 
 }
