@@ -17,7 +17,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/blog")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "http://localhost:3000", methods = {RequestMethod.GET, RequestMethod.POST})
+@CrossOrigin(origins = "http://localhost:3000", methods = {RequestMethod.GET, RequestMethod.POST, RequestMethod.PUT, RequestMethod.DELETE})
 public class BlogController {
 
     private final BlogService blogService;

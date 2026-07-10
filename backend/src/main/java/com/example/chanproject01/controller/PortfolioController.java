@@ -26,13 +26,13 @@ public class PortfolioController {
     // 목록 조회
     @GetMapping
     public ResponseEntity<PortfolioPageResponseDto> getPortfolios(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "8") int size) {
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "8") int size) {
 
-                System.out.println("목록: " + page + ", size: " + size);
-                PortfolioPageResponseDto res = portfolioService.getPortfolios(page, size);
-                System.out.println(res);
-                return ResponseEntity.ok(res);
+            System.out.println("목록: " + page + ", size: " + size);
+            PortfolioPageResponseDto res = portfolioService.getPortfolios(page, size);
+            System.out.println(res);
+            return ResponseEntity.ok(res);
 
     }
 
