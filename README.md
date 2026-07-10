@@ -1,5 +1,5 @@
 # 프로젝트 이름
-chan_firstProjcet
+chan_firstProject
 
 ## 기술 스택
 - Backend: Java, Spring Boot, JPA
