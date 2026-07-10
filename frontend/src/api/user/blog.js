@@ -11,9 +11,7 @@ export const blogApi = {
   uploadThumbnail: (file) => {
     const formData = new FormData();
     formData.append('file', file);
-    return api.post(`/api/blog/upload/thumbnail`, formData, {
-      headers: {"Content-Type": "multipart/form-data"}
-    });
+    return api.post(`/api/blog/upload/thumbnail`, formData, { headers: {"Content-Type": "multipart/form-data"} });
   },
 
   uploadContentImages: async (files) => {

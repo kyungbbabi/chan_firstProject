@@ -1,12 +1,41 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Card, CardContent, CardMedia, Grid, Tab, Tabs, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
+import { blogApi } from "../api/user/blog";
+import { portfolioApi } from "../api/user/portfolio";
 
 export default function Main() {
 
   const navigate = useNavigate();
 
   const [tabValue, setTabValue] = useState(0);
+  const [blogPosts, setBlogPosts] = useState([]);
+  const [portfolios, setPortfolios] = useState([]);
+
+  const itemsPerPage = 8;
+
+  useEffect(() => {
+    const getBlogPosts = async () => {
+      try {
+        const res = await blogApi.getPosts({ page: 0, size: itemsPerPage });
+        setBlogPosts(res.data.posts);
+      } catch (e) {
+        setBlogPosts([]);
+      }
+    };
+
+    const fetchPortfolios = async () => {
+      try {
+        const res = await portfolioApi.getPortfolios(0, itemsPerPage);
+        setPortfolios(res.data.portfolios || []);
+      } catch (e) {
+        setPortfolios([]);
+      }
+    };
+
+    getBlogPosts();
+    fetchPortfolios();
+  }, []);
 
   const handleTabChange = (event, newValue) => {
     setTabValue(newValue);
@@ -20,45 +49,7 @@ export default function Main() {
     navigate(`/portfoliodetail/${protfolioId}`);
   };
 
-  const blogPosts = [
-    {
-      id: 1,
-      title: "React 컴포넌트 설계하기",
-      summary: "효율적인 React 컴포넌트 설계 방법과 최적화 전략을 알아봅니다.",
-      thumbnail: "https://images.unsplash.com/photo-1551963831-b3b1ca40c98e",
-      date: "2024.01.16",
-      likes: 42,
-      comments: 5
-    },
-    {
-      id: 2,
-      title: "React 컴포넌트 설계하기",
-      summary: "효율적인 React 컴포넌트 설계 방법과 최적화 전략을 알아봅니다.",
-      thumbnail: "https://images.unsplash.com/photo-1551963831-b3b1ca40c98e",
-      date: "2024.01.16",
-      likes: 42,
-      comments: 5
-    },
-  ];
 
-  const portfolioPosts = [
-    {
-      id: 1,
-      title: "넷플릭스 클론 프로젝트",
-      description: "React와 Firebase를 활용한 넷플릭스 클론 코딩",
-      image: "https://images.unsplash.com/photo-1533827432537-70133748f5c8",
-      category: "Web Development",
-      date: "2024.01.15"
-    },
-    {
-      id: 2,
-      title: "넷플릭스 클론 프로젝트",
-      description: "React와 Firebase를 활용한 넷플릭스 클론 코딩",
-      image: "https://images.unsplash.com/photo-1533827432537-70133748f5c8",
-      category: "Web Development",
-      date: "2024.01.15"
-    },
-  ];
 
   return(
     <Box sx={{ marginTop:"5em", marginLeft:"3em", marginRight:"3em" }}>
@@ -78,7 +69,7 @@ export default function Main() {
                 {blogPosts.map((blog) => (
                   <Grid item xs={12} sm={6} md={4} lg={3} key={blog.id}>
                     <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }} onClick={() => handleBlogClick(blog.id)}>
-                      <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={blog.thumbnail}  alt={blog.title}  />
+                      <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={blog.thumbnailUrl}  alt={blog.title}  />
                       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                         <Typography variant="h6" gutterBottom>
                           {blog.title}
@@ -101,10 +92,10 @@ export default function Main() {
                 <Typography variant="h5" sx={{ mb: 3, pl: 2 }}>포트폴리오</Typography>
               </Grid>
               <Grid container item spacing={3}>
-                {portfolioPosts.map((portfolio) => (
+                {portfolios.map((portfolio) => (
                   <Grid item xs={12} sm={6} md={4} lg={3} key={portfolio.id}>
                     <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }}  onClick={() => handlePortfolioClick(portfolio.id)}>
-                      <CardMedia component="img"  sx={{ objectFit: 'cover' }} image={portfolio.image}  alt={portfolio.title}  />
+                      <CardMedia component="img"  sx={{ objectFit: 'cover' }} image={portfolio.thumbnailUrl}  alt={portfolio.title}  />
                       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                         <Typography variant="h6" gutterBottom>
                           {portfolio.title}
@@ -115,7 +106,7 @@ export default function Main() {
                         </Typography>
                         <Box sx={{ mt: 2 }}>
                           <Typography variant="caption" color="text.secondary">
-                            {portfolio.category} · {portfolio.date}
+                            {new Date(portfolio.date).toLocaleDateString('ko-KR')}
                           </Typography>
                         </Box>
                       </CardContent>
@@ -136,7 +127,7 @@ export default function Main() {
                 {blogPosts.map((blog) => (
                   <Grid item xs={12} sm={6} md={4} lg={3} key={blog.id}>
                     <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }} onClick={() => handleBlogClick(blog.id)}>
-                      <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={blog.thumbnail}  alt={blog.title}  />
+                      <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={blog.thumbnailUrl}  alt={blog.title}  />
                       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                         <Typography variant="h6" gutterBottom>
                           {blog.title}
@@ -164,10 +155,10 @@ export default function Main() {
               <Typography variant="h5" sx={{ mb: 3, pl: 2 }}>포트폴리오</Typography>
             </Grid>
             <Grid container item spacing={3}>
-              {portfolioPosts.map((portfolio) => (
+              {portfolios.map((portfolio) => (
                 <Grid item xs={12} sm={6} md={4} lg={3} key={portfolio.id}>
                   <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }}  onClick={() => handlePortfolioClick(portfolio.id)}>
-                    <CardMedia component="img"  sx={{ objectFit: 'cover' }} image={portfolio.image}  alt={portfolio.title}  />
+                    <CardMedia component="img"  sx={{ objectFit: 'cover' }} image={portfolio.thumbnailUrl}  alt={portfolio.title}  />
                     <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                       <Typography variant="h6" gutterBottom>
                         {portfolio.title}
@@ -178,7 +169,7 @@ export default function Main() {
                       </Typography>
                       <Box sx={{ mt: 2 }}>
                         <Typography variant="caption" color="text.secondary">
-                          {portfolio.category} · {portfolio.date}
+                          {new Date(portfolio.date).toLocaleDateString('ko-KR')}
                         </Typography>
                       </Box>
                     </CardContent>

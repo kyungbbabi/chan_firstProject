@@ -11,7 +11,7 @@ export default function Blog(){
 
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPage, setTotalPage] = useState(1);
-  const [blogPost, setBlogPost] = useState([]);
+  const [blogPosts, setBlogPosts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -27,7 +27,7 @@ export default function Blog(){
           page: currentPage - 1,
           size: itemsPerPage
         });
-        setBlogPost(res.data.posts);
+        setBlogPosts(res.data.posts);
         setTotalPage(res.data.totalPages);
       } catch (e) {
         setError('블로그 포스트를 불러오는데 실패했습니다.');
@@ -51,7 +51,7 @@ export default function Blog(){
     <Box sx={{ mt:"5em", ml:"3em", mr:"3em" }}>
       <Box sx={{ margin: "0 auto" }}>
         <Grid container spacing={3}>
-          {blogPost.map((post) => (
+          {blogPosts.map((post) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={post.id}>
               <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }} onClick={() => handleClickBlogDetail(post.id)}>
                 <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={post.thumbnail}  alt={post.title}  />

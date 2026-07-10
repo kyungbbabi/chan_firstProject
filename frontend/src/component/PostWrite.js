@@ -6,7 +6,6 @@ import { store } from "../store/store";
 import { blogApi } from "../api/user/blog";
 import { portfolioApi } from "../api/user/portfolio";
 import { useNavigate } from "react-router-dom";
-import api from "../api";
 
 const PostWrite = () => {
 
@@ -285,19 +284,19 @@ const PostWrite = () => {
 
             <FormControl fullWidth margin="normal">
               <InputLabel>프로젝트 타입</InputLabel>
-              {/*<Select*/}
-              {/*  value={projectType}*/}
-              {/*  label="프로젝트 타입"*/}
-              {/*  onChange={(e) => setProjectType(e.target.value)}*/}
-              {/*>*/}
-              {/*  <MenuItem value="WEB"> Web </MenuItem>*/}
-              {/*  <MenuItem value="MOBILE"> Mobile </MenuItem>*/}
-              {/*  <MenuItem value="BACKEND"> Backend </MenuItem>*/}
-              {/*  <MenuItem value="FULLSTACK"> Full-stack</MenuItem>*/}
-              {/*  <MenuItem value="AI"> AI/ML </MenuItem>*/}
-              {/*  <MenuItem value="GAME"> Game </MenuItem>*/}
-              {/*  <MenuItem value="OTHER"> Other </MenuItem>*/}
-              {/*</Select>*/}
+              <Select
+                value={projectType}
+                label="프로젝트 타입"
+                onChange={(e) => setProjectType(e.target.value)}
+              >
+                {/*<MenuItem value="WEB"> Web </MenuItem>*/}
+                {/*<MenuItem value="MOBILE"> Mobile </MenuItem>*/}
+                {/*<MenuItem value="BACKEND"> Backend </MenuItem>*/}
+                {/*<MenuItem value="FULLSTACK"> Full-stack</MenuItem>*/}
+                {/*<MenuItem value="AI"> AI/ML </MenuItem>*/}
+                {/*<MenuItem value="GAME"> Game </MenuItem>*/}
+                {/*<MenuItem value="OTHER"> Other </MenuItem>*/}
+              </Select>
             </FormControl>
 
             <TextField
