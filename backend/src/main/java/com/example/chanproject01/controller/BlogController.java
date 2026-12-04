@@ -56,7 +56,6 @@ public class BlogController {
         blogService.deletePost(id);
         return ResponseEntity.ok().build();
     }
-
     // 썸네일 이미지
     @PostMapping("/upload/thumbnail")
     public ResponseEntity<Map<String, String>> uploadThumbnail(@RequestParam("file") MultipartFile file) {

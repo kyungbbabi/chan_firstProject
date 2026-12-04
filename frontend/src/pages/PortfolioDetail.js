@@ -7,6 +7,7 @@ import LaunchIcon from "@mui/icons-material/GitHub";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import CommentIcon from "@mui/icons-material/Comment";
+import {likeApi} from "../api/user/like";
 
 export default function PortfolioDetail() {
 
@@ -17,6 +18,9 @@ export default function PortfolioDetail() {
   const [portfolio, setPortfolio] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
 
   useEffect(() => {
     const fetchPortfolioDetails = async () => {
@@ -43,7 +47,23 @@ export default function PortfolioDetail() {
     fetchPortfolioDetails();
   }, [portfolioId]);
 
-  // // 프로젝트 타입별 색상
+  useEffect(() => {
+    const fetchLikeStatus = async () => {
+      const response = await likeApi.getLikeStatus('Portfolio', id, currentUserId);
+      setLiked(response.data.isLiked);
+      setLikeCount(response.data.likeCount);
+    };
+    fetchLikeStatus();
+  }, [id]);
+
+const handleLikeClick = async () => {
+  const response = await likeApi.toggleLike('Portfolio', id, currentUserId);
+  setLiked(response.data.isLiked);
+  setLikeCount(response.data.likeCount);
+}
+
+
+    // // 프로젝트 타입별 색상
   // const getProjectTypeColor = (type) => {
   //   const colors = {
   //

@@ -1,8 +1,27 @@
-import React from "react";
+import React, {useEffect, useState} from "react";
 import { Grid, Typography, Divider, Box } from "@mui/material";
+import {likeApi} from "../api/user/like";
 
 export default function BlogDetail() {
-  
+
+  const [liked, setLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+
+  useEffect(() => {
+    const fetchLikeStatus = async () => {
+      const response = await likeApi.getLikeStatus('Blog', id, currentUserId);
+      setLiked(response.data.isLiked);
+      setLikeCount(response.data.likeCount);
+    };
+    fetchLikeStatus();
+  }, [id]);
+
+  const handleLikeClick = async () => {
+    const response = await likeApi.toggleLike('Blog', id, currentUserId);
+    setLiked(response.data.isLiked);
+    setLikeCount(response.data.likeCount);
+  }
+
   return (
     <Box sx={{p: "3em"}}>
       <Grid container direction="column" alignItems="center" sx={{maxWidth: "50%", m: "auto"}}>
