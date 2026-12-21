@@ -40,7 +40,7 @@ export default function Portfolio(){
   }, [currentPage]);
 
   const handleClickPortfolioDetail = (portfolioId) => {
-    navigate(`/portfoliodetail?id=${portfolioId}`);
+    navigate(`/portfoliodetail/${portfolioId}`);
   };
 
   const handlePageChange = (page) => {

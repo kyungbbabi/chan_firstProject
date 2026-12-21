@@ -1,26 +1,25 @@
 import React, {useEffect, useState} from "react";
 import { Box, Button, Card, CardMedia, Chip, CircularProgress, Divider, Grid, Typography } from "@mui/material";
-import { useSearchParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import {portfolioApi} from "../api/user/portfolio";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import LaunchIcon from "@mui/icons-material/GitHub";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import CommentIcon from "@mui/icons-material/Comment";
-import {likeApi} from "../api/user/like";
+// import {likeApi} from "../api/user/like";
 
 export default function PortfolioDetail() {
 
-  const [searchParams] = useSearchParams();
+  const { id: portfolioId } = useParams();
   const navigate = useNavigate();
-  const portfolioId = searchParams.get("id");
 
   const [portfolio, setPortfolio] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(0);
+  // const [liked, setLiked] = useState(false);
+  // const [likeCount, setLikeCount] = useState(0);
 
   useEffect(() => {
     const fetchPortfolioDetails = async () => {
@@ -47,20 +46,20 @@ export default function PortfolioDetail() {
     fetchPortfolioDetails();
   }, [portfolioId]);
 
-  useEffect(() => {
-    const fetchLikeStatus = async () => {
-      const response = await likeApi.getLikeStatus('Portfolio', id, currentUserId);
-      setLiked(response.data.isLiked);
-      setLikeCount(response.data.likeCount);
-    };
-    fetchLikeStatus();
-  }, [id]);
+  // useEffect(() => {
+    // const fetchLikeStatus = async () => {
+    //   const response = await likeApi.getLikeStatus('Portfolio', id, currentUserId);
+    //   setLiked(response.data.isLiked);
+    //   setLikeCount(response.data.likeCount);
+    // };
+    // fetchLikeStatus();
+  // }, [id]);
 
-const handleLikeClick = async () => {
-  const response = await likeApi.toggleLike('Portfolio', id, currentUserId);
-  setLiked(response.data.isLiked);
-  setLikeCount(response.data.likeCount);
-}
+// const handleLikeClick = async () => {
+//   const response = await likeApi.toggleLike('Portfolio', id, currentUserId);
+//   setLiked(response.data.isLiked);
+//   setLikeCount(response.data.likeCount);
+// }
 
 
     // // 프로젝트 타입별 색상
@@ -81,7 +80,7 @@ const handleLikeClick = async () => {
 
   if (error || !portfolio) {
     return (
-      <Box sx={{ padding: "3em", textAlign: 'center' }}>
+      <Box sx={{ mt: "5em", p: "3em", textAlign: 'center' }}>
         <Typography variant="h5" color="error" gutterBottom>
           {error || '포트폴리오를 찾을 수 없습니다.'}
         </Typography>

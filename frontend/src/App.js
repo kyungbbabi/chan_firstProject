@@ -50,9 +50,9 @@ function App() {
         <Route path={"/register"} element={<Register />}></Route>
         <Route path={"/main"} element={<Main />}></Route>
         <Route path={"/blog"} element={<Blog />}></Route>
-        <Route path={"/blogdetail"} element={<BlogDetail />}></Route>
+        <Route path={"/blogdetail/:id"} element={<BlogDetail />}></Route>
         <Route path={"/portfolio"} element={<Portfolio />}></Route>
-        <Route path={"/portfoliodetail"} element={<PortfolioDetail />}></Route>
+        <Route path={"/portfoliodetail/:id"} element={<PortfolioDetail />}></Route>
         <Route path={"/postwrite"} element={<PostWrite />}></Route>
         <Route path={"/dashboard"} element={<Dashboard />}></Route>
         <Route path={"/profile"} element={<Profile />}></Route>
