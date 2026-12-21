@@ -28,7 +28,7 @@ export const portfolioApi = {
   uploadContentImages: (file) => {
     const formData = new FormData();
     formData.append('file', file);
-    return api.post('/api/portfolio/uplaod/content', formData, { headers : {'Content-Type': 'multipart/form-data'} });
+    return api.post('/api/portfolio/upload/content', formData, { headers : {'Content-Type': 'multipart/form-data'} });
   }
 
 };
