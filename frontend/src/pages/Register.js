@@ -95,8 +95,8 @@ export default function Register(props) {
     e.preventDefault();
 
     try { 
-      const res = await axios.post("user/register/email", {email});
-      const { result } = res.data;
+      const response = await axios.post("user/register/email", {email});
+      const { result } = response.data;
 
       if (!result) {
           setEmailMsg("이미 등록된 메일입니다. 다시 입력해주세요.");
@@ -154,7 +154,7 @@ export default function Register(props) {
     <Container sx={{display:"flex", justifyContent:"center", alignItems:"center", height:"100vh"}}>
       <Box sx={{position:"relative", display:"flex", flexDirection:"row", justifyContent:"center", alignItems:"center"}}>
         {imageUrl && <img src={imageUrl} alt="Unsplash" style={{ width: '800px', height: '600px'}} />}
-        <Box sx={{position:"absolute", display:"flex", justifyContent:"center", alignItems:"center", right:0, backgroundColor:"white", width:"50%", height:"100%", backgroundColor:"wheat"}}>
+        <Box sx={{position:"absolute", display:"flex", justifyContent:"center", alignItems:"center", right:0, backgroundColor:"white", width:"50%", height:"100%",}}>
           <Box sx={{ display:"flex", flexDirection:"column", width: "75%"}}>
             <Typography variant="h5" align="center">Sign Up</Typography>
             <Grid container spacing={2}>

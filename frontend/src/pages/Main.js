@@ -17,8 +17,8 @@ export default function Main() {
   useEffect(() => {
     const getBlogPosts = async () => {
       try {
-        const res = await blogApi.getPosts({ page: 0, size: itemsPerPage });
-        setBlogPosts(res.data.posts);
+        const response = await blogApi.getPosts({ page: 0, size: itemsPerPage });
+        setBlogPosts(response.data.posts);
       } catch (e) {
         setBlogPosts([]);
       }
@@ -26,8 +26,8 @@ export default function Main() {
 
     const fetchPortfolios = async () => {
       try {
-        const res = await portfolioApi.getPortfolios(0, itemsPerPage);
-        setPortfolios(res.data.portfolios || []);
+        const response = await portfolioApi.getPortfolios(0, itemsPerPage);
+        setPortfolios(response.data.portfolios || []);
       } catch (e) {
         setPortfolios([]);
       }
@@ -45,8 +45,8 @@ export default function Main() {
     navigate(`/blogdetail/${blogId}`);
   };
 
-  const handlePortfolioClick = (protfolioId) => {
-    navigate(`/portfoliodetail/${protfolioId}`);
+  const handlePortfolioClick = (portfolioId) => {
+    navigate(`/portfoliodetail/${portfolioId}`);
   };
 
 

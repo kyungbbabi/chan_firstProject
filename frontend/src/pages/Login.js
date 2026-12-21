@@ -65,20 +65,20 @@ export default function Login(props) {
     //  OpenLoading 액션을 통해 "로그인을 시도중입니다.."라는 메시지를 표시합니다.
     loginValidate() && // loginValidate 함수가 로그인 정보를 검사합니다. 이 함수는 true 또는 false를 반환합니다.
     await axios.post(`/auth/login`, loginInfo) // axios.post 메서드를 사용하여 서버에 로그인 요청을 보냅니다.  // loginInfo는 사용자의 로그인 정보(이메일과 비밀번호)를 포함하는 객체입니다.
-      .then(res => {
-        if (res.status === 200) { // 응답 상태 코드가 200이면 로그인 성공으로 간주합니다.
-          localStorage.setItem('token', res.data.token);
+      .then(response => {
+        if (response.status === 200) { // 응답 상태 코드가 200이면 로그인 성공으로 간주합니다.
+          localStorage.setItem('token', response.data.token);
           // navigate(-1);
           dispatch({
             type: 'User',
             payload: {
-              id: res.data.user.id,
-              email: res.data.user.email,
-              password: res.data.user.password,
+              id: response.data.user.id,
+              email: response.data.user.email,
+              password: response.data.user.password,
               // 기타 사용자 정보...
             }
           });
-        }   // res.data.token을 로컬 스토리지에 저장합니다. // navigate(-1)을 호출하여 이전 페이지로 이동합니다. //  OpenSnackbar 액션을 통해 "로그인되었습니다."라는 메시지를 표시합니다.
+        }   // response.data.token을 로컬 스토리지에 저장합니다. // navigate(-1)을 호출하여 이전 페이지로 이동합니다. //  OpenSnackbar 액션을 통해 "로그인되었습니다."라는 메시지를 표시합니다.
         else {
           setAuth(true); //  응답 상태 코드가 200이 아닌 경우, setAuth(true)를 호출하여 인증 실패 상태를 설정합니다.
         }

@@ -23,12 +23,12 @@ export default function Blog(){
       try {
         setLoading(true);
         setError(null);
-        const res = await blogApi.getPosts({
+        const response = await blogApi.getPosts({
           page: currentPage - 1,
           size: itemsPerPage
         });
-        setBlogPosts(res.data.posts);
-        setTotalPage(res.data.totalPages);
+        setBlogPosts(response.data.posts);
+        setTotalPage(response.data.totalPages);
       } catch (e) {
         setError('블로그 포스트를 불러오는데 실패했습니다.');
       } finally {
