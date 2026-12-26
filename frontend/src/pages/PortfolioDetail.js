@@ -3,7 +3,7 @@ import { Box, Button, Card, CardMedia, Chip, CircularProgress, Divider, Grid, Ty
 import { useParams, useNavigate } from "react-router-dom";
 import {portfolioApi} from "../api/user/portfolio";
 import GitHubIcon from "@mui/icons-material/GitHub";
-import LaunchIcon from "@mui/icons-material/GitHub";
+import LaunchIcon from "@mui/icons-material/Launch";
 import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
 import FavoriteIcon from "@mui/icons-material/Favorite";
 import CommentIcon from "@mui/icons-material/Comment";
@@ -22,7 +22,7 @@ export default function PortfolioDetail() {
   // const [likeCount, setLikeCount] = useState(0);
 
   useEffect(() => {
-    const fetchPortfolioDetails = async () => {
+    const fetchPortfolioDetail = async () => {
 
       if (!portfolioId) {
         setError("포트폴리오 id가 없습니다.");
@@ -39,11 +39,10 @@ export default function PortfolioDetail() {
         console.log(e);
         setError("포트폴리오를 불러오는데 실패했습니다.");
       } finally {
-        setLoading(false);
+          setLoading(false);
       }
-
     };
-    fetchPortfolioDetails();
+      fetchPortfolioDetail();
   }, [portfolioId]);
 
   // useEffect(() => {
@@ -176,7 +175,7 @@ export default function PortfolioDetail() {
       {/* 하단 버튼 */}
       <Box sx={{ display: 'flex', justifyContent: 'center' }}>
         <Button variant="contained" size="large" onClick={() => navigate('/portfolio')} >
-
+            목록으로
         </Button>
       </Box>
     </Box>
