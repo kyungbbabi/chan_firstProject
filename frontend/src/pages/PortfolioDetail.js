@@ -113,7 +113,7 @@ export default function PortfolioDetail() {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <FavoriteIcon fontSize="small" color="action" />
           <Typography variant="body2" color="text.secondary">
-            {portfolio.likes || 0} Likes
+            {portfolio.likeCount || 0} Likes
           </Typography>
         </Box>
 
