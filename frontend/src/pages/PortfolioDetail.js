@@ -106,7 +106,7 @@ export default function PortfolioDetail() {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
           <CalendarTodayIcon fontSize="small" color="action" />
           <Typography variant="body2" color="text.secondary">
-            {new Date(portfolio.date).toLocaleDateString('ko-KR')}
+            {new Date(portfolio.createdAt).toLocaleDateString('ko-KR')}
           </Typography>
         </Box>
 

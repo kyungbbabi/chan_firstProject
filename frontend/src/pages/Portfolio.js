@@ -100,7 +100,7 @@ export default function Portfolio(){
                     </CardContent>
                     <Box sx={{ p: 2, mt: 'auto' }}>
                       <Typography variant="caption" color="text.secondary" display="block">
-                        {new Date(portfolio.date).toLocaleDateString('ko-KR')}
+                        {new Date(portfolio.createdAt).toLocaleDateString('ko-KR')}
                       </Typography>
                     </Box>
                   </Card>

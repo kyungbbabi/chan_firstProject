@@ -106,7 +106,7 @@ export default function Main() {
                         </Typography>
                         <Box sx={{ mt: 2 }}>
                           <Typography variant="caption" color="text.secondary">
-                            {new Date(portfolio.date).toLocaleDateString('ko-KR')}
+                            {new Date(portfolio.createdAt).toLocaleDateString('ko-KR')}
                           </Typography>
                         </Box>
                       </CardContent>
@@ -169,7 +169,7 @@ export default function Main() {
                       </Typography>
                       <Box sx={{ mt: 2 }}>
                         <Typography variant="caption" color="text.secondary">
-                          {new Date(portfolio.date).toLocaleDateString('ko-KR')}
+                          {new Date(portfolio.createdAt).toLocaleDateString('ko-KR')}
                         </Typography>
                       </Box>
                     </CardContent>
