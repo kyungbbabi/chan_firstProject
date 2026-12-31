@@ -94,7 +94,7 @@ const PostWrite = () => {
       }
       return true;
     });
-    setContentImages(prev => [...prev, validFiles]);
+    setContentImages(prev => [...prev, ...validFiles]);
     setError('');
   };
 
@@ -117,7 +117,7 @@ const PostWrite = () => {
       setError("본문 이미지 업로드 실패");
       return [];
     } finally {
-      setContentUploading(true);
+      setContentUploading(false);
     }
   };
 

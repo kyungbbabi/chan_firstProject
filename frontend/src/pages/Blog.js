@@ -54,7 +54,7 @@ export default function Blog(){
           {blogPosts.map((post) => (
             <Grid item xs={12} sm={6} md={4} lg={3} key={post.id}>
               <Card sx={{ display: 'flex', flexDirection: 'column', cursor: 'pointer' }} onClick={() => handleClickBlogDetail(post.id)}>
-                <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={post.thumbnail}  alt={post.title}  />
+                <CardMedia component="img" sx={{ objectFit: 'cover' }}  image={post.thumbnailUrl}  alt={post.title}  />
                 <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
                   <Typography variant="h6" gutterBottom>
                     {post.title}
@@ -65,7 +65,7 @@ export default function Blog(){
                   </Typography>
                   <Box sx={{ mt: 2 }}>
                     <Typography variant="caption" color="text.secondary">
-                      {post.date} · 좋아요 {post.likes} · 댓글 {post.comments}
+                      {post.date?.slice(0, 10)} · 좋아요 {post.likes} · 댓글 {post.comments}
                     </Typography>
                   </Box>
                 </CardContent>

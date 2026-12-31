@@ -18,7 +18,7 @@ public class PortfolioRequestDto {
     private String description;
     private String content;
     private Portfolio.ProjectType projectType;
-    private String thumbnail;
+    private String thumbnailUrl;
     private String imageUrls;
     private String author;
     private List<String> contentImageUrls;

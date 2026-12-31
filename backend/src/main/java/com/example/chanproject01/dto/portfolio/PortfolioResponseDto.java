@@ -19,7 +19,7 @@ public class PortfolioResponseDto {
     private String description;
     private String content;
     private Portfolio.ProjectType projectType;
-    private String thumbnail;
+    private String thumbnailUrl;
     private String imageUrls;
     private String author;
     private List<String> contentImages;

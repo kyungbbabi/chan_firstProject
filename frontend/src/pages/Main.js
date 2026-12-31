@@ -80,7 +80,7 @@ export default function Main() {
                         </Typography>
                         <Box sx={{ mt: 2 }}>
                           <Typography variant="caption" color="text.secondary">
-                            {blog.date} · 좋아요 {blog.likes} · 댓글 {blog.comments}
+                            {blog.date?.slice(0, 10)} · 좋아요 {blog.likes} · 댓글 {blog.comments}
                           </Typography>
                         </Box>
                       </CardContent>
@@ -138,7 +138,7 @@ export default function Main() {
                         </Typography>
                         <Box sx={{ mt: 2 }}>
                           <Typography variant="caption" color="text.secondary">
-                            {blog.date} · 좋아요 {blog.likes} · 댓글 {blog.comments}
+                            {blog.date?.slice(0, 10)} · 좋아요 {blog.likes} · 댓글 {blog.comments}
                           </Typography>
                         </Box>
                       </CardContent>
