@@ -68,7 +68,8 @@ const PostWrite = () => {
 
   // 썸네일 업로드
   const uploadThumbnail = async () => {
-    if (!thumbnailImage || thumbnailUrl) return;
+    if (!thumbnailImage) return "";
+    if (thumbnailUrl) return thumbnailUrl;
     setThumbnailUploading(true);
     setError('');
 
@@ -76,6 +77,7 @@ const PostWrite = () => {
       const apiEndPoint = postType === 'blog' ? blogApi : portfolioApi;
       const response = await apiEndPoint.uploadThumbnail(thumbnailImage);
       setThumbnailUrl(response.data.imageUrl);
+      return response.data.imageUrl;
     } catch (e) {
       console.error(e);
       setError("썸네일 업로드 실패");
@@ -155,9 +157,7 @@ const PostWrite = () => {
 
     try {
       // 1. 썸네일 업로드 (아직 안 했으면)
-      if (thumbnailImage && !thumbnailUrl) {
-        await uploadThumbnail();
-      }
+      const uploadedThumbnailUrl = await uploadThumbnail();
 
       // 2. 본문 이미지 업로드
       const uploadedContentUrls = await uploadContentImages();
@@ -169,7 +169,7 @@ const PostWrite = () => {
           summary: summary.trim() || content.trim().substring(0, 100) + '...',
           content: content.trim(),
           author: author || 'Anonymous',
-          thumbnailUrl: thumbnailUrl,
+          thumbnailUrl: uploadedThumbnailUrl,
           contentImageUrls: uploadedContentUrls
         };
 
@@ -183,7 +183,7 @@ const PostWrite = () => {
           description: description.trim(),
           content: content.trim(),
           projectType: projectType,
-          thumbnailUrl: thumbnailUrl,
+          thumbnailUrl: uploadedThumbnailUrl,
           projectUrl: projectUrl.trim(),
           githubUrl: githubUrl.trim(),
           contentImageUrls: uploadedContentUrls
