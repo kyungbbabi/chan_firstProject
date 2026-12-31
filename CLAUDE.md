@@ -140,7 +140,6 @@ Each item states the current implementation (verified in code) and the recommend
 - **Like UI disabled.** Current: the Like state and handlers in `BlogDetail.js` and `PortfolioDetail.js` are commented out because there is no current user yet. Recommended: restore them after authentication is done, placing the hooks above any early `return`.
 - **Portfolio response field names.** Current: the frontend reads `comments` and `thumbnailUrl`, but `PortfolioResponseDto` returns `thumbnail` and has no comments, so comment counts stay at 0 and thumbnails do not render. Recommended: handle comments with the Comment feature; for thumbnails see Thumbnail handling.
 - **Portfolio thumbnail.** Current: `PostWrite.js` sends `thumbnailUrl`, but `PortfolioRequestDto`/`PortfolioResponseDto` and the entity use `thumbnail`, so the value is ignored on create and the frontend reads `portfolio.thumbnailUrl`. On update, Blog always keeps the old thumbnail, while Portfolio overwrites it with the request value (`null` if omitted). No frontend code calls the update APIs yet. Recommended: see Thumbnail handling.
-- **Image serving.** Current: no `WebMvcConfigurer` resource handler maps `/images` to the upload directory, so uploaded images are not served. Recommended: add a resource handler for `app.upload.dir`.
 - **`LikeController.getUserLikesList`.** Current: the param named `userId` is actually treated as `contentId` by the service. Recommended: rename it to `contentId`.
 
 ## Documentation maintenance
