@@ -22,6 +22,7 @@ public class ImageUploadService {
 
     public String uploadImage(MultipartFile file, String subDir) throws IOException {
 
+        validateImage(file);
         // 저장경로 생성
         String datePath = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy/MM/dd"));
         Path uploadPath = Paths.get(uploadDir, subDir, datePath);
