@@ -50,7 +50,7 @@ The user is a Korean developer learning full-stack development and English.
 ## Commands
 
 Backend (`backend/`, Spring Boot 3.4.4, Java 17, Gradle):
-- Run: `./gradlew bootRun` (needs MySQL on `localhost:3306`, database `chandb`; credentials are in `application.yml`)
+- Run: `./gradlew bootRun` (needs MySQL on `localhost:3306`, database `chandb`, and the `DB_PASSWORD` environment variable, in development too; `./gradlew test` needs it as well)
 - Build: `./gradlew build`
 - Test all: `./gradlew test`; single test: `./gradlew test --tests "com.example.chanproject01.Chanproject01ApplicationTests"`. Only a context-load test exists, and it needs the MySQL DB up.
 
@@ -114,6 +114,18 @@ For current behavior, trust the code. For intended direction, follow this sectio
 - Before changing thumbnail behavior, compare frontend field names, request DTOs, and update services, then explain the options.
 - Verify that thumbnail field names match between frontend requests, backend DTOs, and database entities during both creation and updates.
 - Whether to keep the old thumbnail when no new value is sent is undecided.
+
+## Before deployment
+
+Do not deploy until all items below have been completed and verified.
+
+- Use a strong, randomly generated production DB password that is different from the development password. Use a dedicated non-root DB account with only the privileges required by the application.
+- Require authentication and appropriate authorization for file upload and all create, update, and delete APIs. Verify resource ownership or permissions where applicable.
+- Validate uploaded files using file signatures (magic bytes) and other appropriate content checks, not only file extensions or client-provided content types. Enforce file size limits.
+- Move hardcoded `localhost` URLs (CORS origins, image URLs, and API base URLs) to environment-specific configuration.
+- Replace `spring.jpa.hibernate.ddl-auto: update` with an appropriate production setting such as `validate` or `none`, and use a controlled database migration strategy.
+- Disable `spring.jpa.show-sql` and review SQL logging configuration to avoid exposing sensitive information.
+- Review GitHub Dependabot alerts, prioritizing critical and high-severity vulnerabilities. Resolve or explicitly assess each relevant alert before deployment.
 
 ## Known gaps
 
