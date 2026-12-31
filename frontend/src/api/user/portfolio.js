@@ -25,7 +25,7 @@ export const portfolioApi = {
   },
 
   // 본문 이미지
-  uploadContentImages: (file) => {
+  uploadContentImage: (file) => {
     const formData = new FormData();
     formData.append('file', file);
     return api.post('/api/portfolio/upload/content', formData, { headers : {'Content-Type': 'multipart/form-data'} });

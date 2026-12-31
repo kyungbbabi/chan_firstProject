@@ -14,21 +14,10 @@ export const blogApi = {
     return api.post(`/api/blog/upload/thumbnail`, formData, { headers: {"Content-Type": "multipart/form-data"} });
   },
 
-  uploadContentImages: async (files) => {
-    const uploadPromises = files.map(file => {
-      const formData = new FormData();
-      formData.append('file', file);
-      return api.post('/api/blog/upload/content', formData, {
-        headers: {
-          'Content-Type': 'multipart/form-data'
-        }
-      });
-    });
-    try {
-      const response = await Promise.all(uploadPromises);
-      return response.map(response => response.data.imageUrl);
-    } catch (e) {
-      throw e;
-    }
+  uploadContentImage: async (file) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    return api.post('api/blog/upload/content', formData, { headers: {"Content-Type": "multipart/form-data"} });
   }
+
 };

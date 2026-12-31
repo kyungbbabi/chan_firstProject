@@ -107,7 +107,7 @@ const PostWrite = () => {
     try {
       const apiEndPoint = postType === 'blog' ? blogApi : portfolioApi;
       for (const image of contentImages) {
-        const response = await apiEndPoint.uploadThumbnail(image);
+        const response = await apiEndPoint.uploadContentImage(image);
         uploadUrls.push(response.data.imageUrl);
       }
       setContentImageUrls(uploadUrls);
