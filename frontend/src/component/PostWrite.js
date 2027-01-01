@@ -30,7 +30,7 @@ const PostWrite = () => {
 
   // 포트폴리오
   const [description, setDescription] = useState("");
-  const [projectType, setProjectType] = useState("");
+  const [projectType, setProjectType] = useState("OTHER");
   const [projectUrl, setProjectUrl] = useState("");
   const [githubUrl, setGithubUrl] = useState("");
 
@@ -289,13 +289,8 @@ const PostWrite = () => {
                 label="프로젝트 타입"
                 onChange={(e) => setProjectType(e.target.value)}
               >
-                {/*<MenuItem value="WEB"> Web </MenuItem>*/}
-                {/*<MenuItem value="MOBILE"> Mobile </MenuItem>*/}
-                {/*<MenuItem value="BACKEND"> Backend </MenuItem>*/}
-                {/*<MenuItem value="FULLSTACK"> Full-stack</MenuItem>*/}
-                {/*<MenuItem value="AI"> AI/ML </MenuItem>*/}
-                {/*<MenuItem value="GAME"> Game </MenuItem>*/}
-                {/*<MenuItem value="OTHER"> Other </MenuItem>*/}
+                <MenuItem value="UI_UX_DESIGN"> UI/UX 디자인 </MenuItem>
+                <MenuItem value="OTHER"> Other </MenuItem>
               </Select>
             </FormControl>
 
